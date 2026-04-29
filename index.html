@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escritura de los números · 3º ESO</title>
+
+<style>
+
+:root{
+--bg:#020617;
+--card:#111827;
+--soft:#1e293b;
+--accent:#38bdf8;
+--ok:#22c55e;
+--bad:#ef4444;
+--text:#e5e7eb;
+}
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(180deg,#020617,#0f172a);
+color:var(--text);
+}
+
+.wrap{
+width:min(1100px,95%);
+margin:auto;
+padding:25px;
+}
+
+h1{
+text-align:center;
+font-size:2.8rem;
+margin-bottom:10px;
+}
+
+.sub{
+text-align:center;
+color:#cbd5e1;
+margin-bottom:35px;
+}
+
+.card{
+background:var(--card);
+border-radius:22px;
+padding:24px;
+margin-bottom:28px;
+border:1px solid #1f2937;
+box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+h2{
+margin-top:0;
+color:var(--accent);
+}
+
+input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+margin-top:12px;
+font-size:1rem;
+background:#0f172a;
+color:white;
+}
+
+button{
+background:var(--accent);
+border:none;
+padding:12px 18px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+margin-top:12px;
+margin-right:10px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.modelo,
+.resultado{
+display:none;
+margin-top:16px;
+padding:16px;
+border-radius:14px;
+background:var(--soft);
+line-height:1.7;
+}
+
+.correcto{
+color:var(--ok);
+font-weight:bold;
+}
+
+.incorrecto{
+color:var(--bad);
+font-weight:bold;
+}
+
+.progreso{
+width:100%;
+height:24px;
+background:#1e293b;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:30px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#38bdf8,#22c55e);
+transition:.5s;
+}
+
+.puntos{
+text-align:center;
+font-size:1.2rem;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+.final{
+background:linear-gradient(135deg,#0284c7,#2563eb);
+padding:30px;
+border-radius:24px;
+text-align:center;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<h1>🔢 Escritura de los números</h1>
+
+<p class="sub">
+Lengua Castellana · 3º ESO
+</p>
+
+<div class="puntos">
+Puntuación: <span id="puntos">0</span> / 6
+</div>
+
+<div class="progreso">
+<div class="bar" id="barra"></div>
+</div>
+
+<!-- EJERCICIO 1 -->
+
+<div class="card">
+
+<h2>✏️ Ejercicio 1</h2>
+
+<p>
+Escribe con cifras:
+</p>
+
+<p>
+Mil novecientos noventa y ocho
+</p>
+
+<input id="e1" placeholder="Escribe aquí">
+
+<br>
+
+<button onclick="corregir1()">Corregir</button>
+<button onclick="mostrar('m1')">Ver modelo</button>
+
+<div class="modelo" id="m1">
+📘 MODELO:<br><br>
+“En 1998 comenzó el campeonato.”
+</div>
+
+<div class="resultado" id="r1"></div>
+
+</div>
+
+<!-- EJERCICIO 2 -->
+
+<div class="card">
+
+<h2>📝 Ejercicio 2</h2>
+
+<p>
+Escribe con palabras:
+</p>
+
+<p>
+245
+</p>
+
+<input id="e2" placeholder="Escribe aquí">
+
+<br>
+
+<button onclick="corregir2()">Corregir</button>
+<button onclick="mostrar('m2')">Ver modelo</button>
+
+<div class="modelo" id="m2">
+📘 MODELO:<br><br>
+“Mi abuelo tiene doscientos cuarenta y cinco libros.”
+</div>
+
+<div class="resultado" id="r2"></div>
+
+</div>
+
+<!-- EJERCICIO 3 -->
+
+<div class="card">
+
+<h2>📅 Ejercicio 3</h2>
+
+<p>
+Escribe una oración que incluya una fecha.
+</p>
+
+<input id="e3" placeholder="Escribe aquí">
+
+<br>
+
+<button onclick="corregir3()">Corregir</button>
+<button onclick="mostrar('m3')">Ver modelo</button>
+
+<div class="modelo" id="m3">
+📘 MODELO:<br><br>
+“El examen será el 12 de mayo de 2026.”
+</div>
+
+<div class="resultado" id="r3"></div>
+
+</div>
+
+<!-- EJERCICIO 4 -->
+
+<div class="card">
+
+<h2>📞 Ejercicio 4</h2>
+
+<p>
+Escribe una oración con un número de teléfono.
+</p>
+
+<input id="e4" placeholder="Escribe aquí">
+
+<br>
+
+<button onclick="corregir4()">Corregir</button>
+<button onclick="mostrar('m4')">Ver modelo</button>
+
+<div class="modelo" id="m4">
+📘 MODELO:<br><br>
+“Mi teléfono es 654 321 987.”
+</div>
+
+<div class="resultado" id="r4"></div>
+
+</div>
+
+<!-- EJERCICIO 5 -->
+
+<div class="card">
+
+<h2>🏆 Ejercicio 5</h2>
+
+<p>
+Escribe con palabras el ordinal:
+</p>
+
+<p>
+25.º
+</p>
+
+<input id="e5" placeholder="Escribe aquí">
+
+<br>
+
+<button onclick="corregir5()">Corregir</button>
+<button onclick="mostrar('m5')">Ver modelo</button>
+
+<div class="modelo" id="m5">
+📘 MODELO:<br><br>
+“Vivo en el vigésimo quinto piso.”
+</div>
+
+<div class="resultado" id="r5"></div>
+
+</div>
+
+<!-- EJERCICIO 6 -->
+
+<div class="card">
+
+<h2>🧠 Ejercicio 6</h2>
+
+<p>
+Escribe una oración que incluya:
+</p>
+
+<ul>
+<li>una hora</li>
+<li>una medida</li>
+</ul>
+
+<input id="e6" placeholder="Escribe aquí">
+
+<br>
+
+<button onclick="corregir6()">Corregir</button>
+<button onclick="mostrar('m6')">Ver modelo</button>
+
+<div class="modelo" id="m6">
+📘 MODELO:<br><br>
+“La carrera empieza a las 18:30 y recorreremos 5 km.”
+</div>
+
+<div class="resultado" id="r6"></div>
+
+</div>
+
+<div class="final">
+
+<h2>🚀 RETO FINAL</h2>
+
+<p>
+Escribe un texto de 5 líneas donde aparezcan:
+</p>
+
+<p>
+✅ una fecha<br>
+✅ una hora<br>
+✅ una cantidad<br>
+✅ una medida<br>
+✅ un número ordinal
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+let puntos=0;
+
+function actualizar(){
+document.getElementById("puntos").innerHTML=puntos;
+
+let porcentaje=(puntos/6)*100;
+
+document.getElementById("barra").style.width=porcentaje+"%";
+}
+
+function mostrar(id){
+
+let x=document.getElementById(id);
+
+if(x.style.display==="block"){
+x.style.display="none";
+}else{
+x.style.display="block";
+}
+
+}
+
+function corregir1(){
+
+let valor=document.getElementById("e1").value.trim();
+
+let r=document.getElementById("r1");
+
+r.style.display="block";
+
+if(valor==="1998"){
+r.innerHTML="<span class='correcto'>✅ Correcto</span>";
+puntos++;
+actualizar();
+}else{
+r.innerHTML="<span class='incorrecto'>❌ Revisa la escritura.</span>";
+}
+
+}
+
+function corregir2(){
+
+let valor=document.getElementById("e2").value.toLowerCase();
+
+let r=document.getElementById("r2");
+
+r.style.display="block";
+
+if(valor.includes("doscientos cuarenta y cinco")){
+r.innerHTML="<span class='correcto'>✅ Muy bien</span>";
+puntos++;
+actualizar();
+}else{
+r.innerHTML="<span class='incorrecto'>❌ Revisa el número.</span>";
+}
+
+}
+
+function corregir3(){
+
+let valor=document.getElementById("e3").value;
+
+let r=document.getElementById("r3");
+
+r.style.display="block";
+
+if(valor.match(/\d/)){
+r.innerHTML="<span class='correcto'>✅ Has usado una fecha.</span>";
+puntos++;
+actualizar();
+}else{
+r.innerHTML="<span class='incorrecto'>❌ Debe aparecer una fecha.</span>";
+}
+
+}
+
+function corregir4(){
+
+let valor=document.getElementById("e4").value;
+
+let r=document.getElementById("r4");
+
+r.style.display="block";
+
+if(valor.match(/\d{3}/)){
+r.innerHTML="<span class='correcto'>✅ Perfecto.</span>";
+puntos++;
+actualizar();
+}else{
+r.innerHTML="<span class='incorrecto'>❌ Falta un número de teléfono.</span>";
+}
+
+}
+
+function corregir5(){
+
+let valor=document.getElementById("e5").value.toLowerCase();
+
+let r=document.getElementById("r5");
+
+r.style.display="block";
+
+if(valor.includes("vigésimo quinto") || valor.includes("vigesimo quinto")){
+r.innerHTML="<span class='correcto'>✅ Correcto.</span>";
+puntos++;
+actualizar();
+}else{
+r.innerHTML="<span class='incorrecto'>❌ Revisa el ordinal.</span>";
+}
+
+}
+
+function corregir6(){
+
+let valor=document.getElementById("e6").value;
+
+let r=document.getElementById("r6");
+
+r.style.display="block";
+
+if(valor.match(/\d/) && (valor.includes("km") || valor.includes("m"))){
+r.innerHTML="<span class='correcto'>✅ Excelente.</span>";
+puntos++;
+actualizar();
+}else{
+r.innerHTML="<span class='incorrecto'>❌ Debe aparecer una hora y una medida.</span>";
+}
+
+}
+
+</script>
+
+</body>
+</html>
